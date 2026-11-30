@@ -162,5 +162,13 @@ NOTE: In the future, most of these steps will be automated.
 
 ## Housekeeping
 
-- [ ] If one doesn't already exist, [open an issue](https://github.com/coreos/fedora-coreos-streams/issues/new?template={{ stream }}.md) in this repo for the next release in this stream. Use the approximate date of the release in the title.
-- [ ] Issues opened via the previous link will automatically create a linked Jira card. Assign the GitHub issue and Jira card to the next person in the [rotation](https://hackmd.io/WCA8XqAoRvafnja01JG_YA).
+- [ ] If the issue for this stream's next release doesn't exist yet, run the [Create release issues](https://github.com/coreos/fedora-coreos-streams/actions/workflows/create-release-issues.yml) workflow (see [RELEASE.md](https://github.com/coreos/fedora-coreos-streams/blob/main/RELEASE.md#checklist)). Run it once for the intended release date and streams: it creates the selected stable, testing and next issues together and skips issues that already exist, so the other executors will find theirs. Leave the date blank for the usual two-week cadence, or enter it for an off-cycle release. Check the dry-run summary first, then run it again with **dry run** disabled.
+
+<details>
+<summary>Manual alternative</summary>
+
+If the workflow is unavailable, [open an issue](https://github.com/coreos/fedora-coreos-streams/issues/new?labels=kind/release,jira&title={{ stream }}:%20new%20release%20on%20YYYY-MM-DD&template={{ stream }}.md) in this repo for the next release in this stream. Use the approximate date of the release in the title.
+
+</details>
+
+- [ ] New release issues automatically get a linked Jira card. Assign the GitHub issue and Jira card for this stream's next release to the next person in the [rotation](https://hackmd.io/WCA8XqAoRvafnja01JG_YA).
