@@ -162,12 +162,12 @@ NOTE: In the future, most of these steps will be automated.
 
 ## Housekeeping
 
-- [ ] If the issue for this stream's next release doesn't exist yet, run the [Create release issues](https://github.com/coreos/fedora-coreos-streams/actions/workflows/create-release-issues.yml) workflow (see [RELEASE.md](https://github.com/coreos/fedora-coreos-streams/blob/main/RELEASE.md#checklist)). Run it once for the intended release date and streams: it creates the selected stable, testing and next issues together and skips issues that already exist, so the other executors will find theirs. Leave the date blank for the usual two-week cadence, or enter it for an off-cycle release. Check the dry-run summary first, then run it again with **dry run** disabled.
+- [ ] If the issues for the next scheduled release don't exist yet, use the [Create release issues](https://github.com/coreos/fedora-coreos-streams/actions/workflows/create-release-issues.yml) workflow (see [RELEASE.md](https://github.com/coreos/fedora-coreos-streams/blob/main/RELEASE.md#checklist)). It creates the stable, testing and next issues together and skips existing issues; coordinate with the other executors so one person creates the set. Leave the date blank for the usual two-week cadence, or enter the intended release date explicitly. Keep **dry run** enabled and enter `CREATE` to preview. Review the summary, then run it again for the same date with **dry run** disabled and `CREATE` as confirmation.
 
 <details>
 <summary>Manual alternative</summary>
 
-If the workflow is unavailable, [open an issue](https://github.com/coreos/fedora-coreos-streams/issues/new?labels=kind/release,jira&title={{ stream }}:%20new%20release%20on%20YYYY-MM-DD&template={{ stream }}.md) in this repo for the next release in this stream. Use the approximate date of the release in the title.
+If the workflow is unavailable, or only this stream needs an issue, [open an issue](https://github.com/coreos/fedora-coreos-streams/issues/new?labels=kind/release,jira&title={{ stream }}:%20new%20release%20on%20YYYY-MM-DD&template={{ stream }}.md) in this repo for the next release in this stream. Use the approximate date of the release in the title.
 
 </details>
 
